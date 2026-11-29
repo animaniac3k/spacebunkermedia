@@ -479,6 +479,16 @@ a {
   color: var(--accent-amber);
 }
 
+.site-version {
+  margin-top: 10px;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: rgba(242, 237, 226, 0.28);
+  user-select: all;
+}
+
 /* Native HTML <dialog> Privacy Modal */
 dialog.privacy-dialog {
   margin: auto;
