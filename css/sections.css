@@ -1,0 +1,267 @@
+/* ==========================================================================
+   4. EDITORIAL STORY ("THE STUDIO")
+   ========================================================================== */
+.studio-story {
+  margin-bottom: 44px;
+}
+
+@media (min-width: 640px) {
+  .studio-story {
+    margin-bottom: 52px;
+  }
+}
+
+.section-kicker {
+  display: block;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+}
+
+.studio-copy {
+  font-size: 16px;
+  line-height: 1.78;
+  color: var(--text-primary);
+}
+
+@media (min-width: 640px) {
+  .studio-copy {
+    font-size: 17px;
+  }
+}
+
+/* ==========================================================================
+   5. FLAGSHIP RELEASE SPOTLIGHT
+   ========================================================================== */
+.flagship-section {
+  padding: 40px 0;
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: center;
+}
+
+@media (min-width: 640px) {
+  .flagship-section {
+    padding: 48px 0;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 32px;
+  }
+}
+
+.screenshot-link {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--hairline);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.screenshot-link:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-amber-border);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
+}
+
+.screenshot-link img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.screenshot-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 50% 34%, rgba(212, 154, 66, 0.18) 0%, transparent 62%),
+    radial-gradient(circle at 82% 76%, rgba(100, 166, 189, 0.12) 0%, transparent 56%),
+    linear-gradient(175deg, #1A1E28 0%, #111319 100%);
+}
+
+.screenshot-fallback svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.flagship-tag {
+  display: block;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-cyan);
+  margin-bottom: 8px;
+}
+
+.flagship-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.32rem;
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+}
+
+@media (min-width: 640px) {
+  .flagship-title {
+    font-size: 1.42rem;
+  }
+}
+
+.flagship-desc {
+  margin-top: 10px;
+  font-size: 14.5px;
+  line-height: 1.68;
+  color: var(--text-secondary);
+}
+
+.flagship-cta {
+  margin-top: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 11px 18px;
+  border-radius: 10px;
+  background-color: var(--accent-amber);
+  color: var(--text-ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: -0.01em;
+  box-shadow: 0 6px 18px rgba(212, 154, 66, 0.22);
+  transition: background-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.flagship-cta:hover {
+  background-color: var(--accent-amber-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(212, 154, 66, 0.32);
+}
+
+/* ==========================================================================
+   6. PROMINENT SUPPORT / TIP JAR SECTION
+   ========================================================================== */
+.support-card {
+  position: relative;
+  margin-top: 44px;
+  padding: 28px 22px 26px;
+  border-radius: 14px;
+  border: 1px solid var(--accent-amber-border);
+  background:
+    radial-gradient(ellipse 85% 70% at 50% 0%, rgba(212, 154, 66, 0.13) 0%, transparent 72%),
+    var(--bg-surface);
+  overflow: hidden;
+}
+
+@media (min-width: 640px) {
+  .support-card {
+    margin-top: 52px;
+    padding: 34px 32px 30px;
+  }
+}
+
+/* 2px Top Lantern-Amber Highlight Bar */
+.support-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(212, 154, 66, 0.25), var(--accent-amber), rgba(212, 154, 66, 0.25));
+}
+
+.support-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.38rem;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+}
+
+.support-copy {
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+.tip-grid {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 560px) {
+  .tip-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.tip-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-align: center;
+  transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.tip-btn:hover {
+  transform: translateY(-2px);
+}
+
+.tip-btn-solid {
+  background-color: var(--accent-amber);
+  border: 1px solid var(--accent-amber);
+  color: var(--text-ink);
+  box-shadow: 0 6px 18px rgba(212, 154, 66, 0.24);
+}
+
+.tip-btn-solid:hover {
+  background-color: var(--accent-amber-hover);
+  border-color: var(--accent-amber-hover);
+  box-shadow: 0 10px 24px rgba(212, 154, 66, 0.34);
+}
+
+.tip-btn-outline {
+  background-color: var(--accent-amber-tint);
+  border: 1px solid var(--accent-amber-border);
+  color: var(--text-primary);
+}
+
+.tip-btn-outline:hover {
+  background-color: rgba(212, 154, 66, 0.2);
+  border-color: var(--accent-amber);
+}
+
+.support-note {
+  margin-top: 16px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
