@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Space Bunker Media — Independent Games, Stories &amp; Worlds</title>
+  <meta name="description" content="Space Bunker Media is an independent UK creative studio building gameplay-first games, interactive worlds, comics, and stories—from 17th-century witch-hunter folklore to deep-space frontier tales." />
+  <link rel="canonical" href="https://spacebunkermedia.com/" />
+
+  <!-- Open Graph / Social Sharing Metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Space Bunker Media" />
+  <meta property="og:title" content="Space Bunker Media — Independent Games, Stories &amp; Worlds" />
+  <meta property="og:description" content="Nearly thirty years of making things for the joy of it. Gameplay-first games, interactive worlds, comics, and stories." />
+  <meta property="og:url" content="https://spacebunkermedia.com/" />
+
+  <!-- Embedded Astrolabe-Shield SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Crect width='64' height='64' rx='14' fill='%2312141A'/%3E%3Cpath d='M16 13.5H48V30.5C48 42.3 39.8 49.6 32 53C24.2 49.6 16 42.3 16 30.5V13.5Z' stroke='%23F2EDE2' stroke-width='2.4' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='30.5' r='9.5' stroke='%23F2EDE2' stroke-width='2'/%3E%3Cpath d='M32 17.5L34.4 28.1L45 30.5L34.4 32.9L32 43.5L29.6 32.9L19 30.5L29.6 28.1L32 17.5Z' stroke='%23F2EDE2' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cellipse cx='32' cy='30.5' rx='16.5' ry='5.4' transform='rotate(-26 32 30.5)' stroke='%23D49A42' stroke-width='1.9'/%3E%3Ccircle cx='46.8' cy='23.3' r='2.5' fill='%23D49A42'/%3E%3Ccircle cx='32' cy='30.5' r='2.3' fill='%23F2EDE2'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS ("STARLIGHT & VELLUM" + "ORBITAL MINIMAL")
+       ========================================================================== */
+    :root {
+      --bg-canvas: #12141A;
+      --bg-surface: #191C24;
+      --hairline: rgba(242, 237, 226, 0.11);
+
+      --text-primary: #F2EDE2;
+      --text-secondary: #ABA599;
+      --text-ink: #12141A;
+
+      --accent-amber: #D49A42;
+      --accent-amber-hover: #E0A850;
+      --accent-amber-border: rgba(212, 154, 66, 0.35);
+      --accent-amber-tint: rgba(212, 154, 66, 0.11);
+      --accent-cyan: #64A6BD;
+
+      --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse 90% 34% at 50% 0%, rgba(212, 154, 66, 0.06) 0%, transparent 72%),
+        var(--bg-canvas);
+      color: var(--text-primary);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ==========================================================================
+       2. SINGLE-COLUMN CENTERED CONTAINER
+       ========================================================================== */
+    .shell {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 44px 20px 44px;
+    }
+
+    @media (min-width: 640px) {
+      .shell {
+        padding: 64px 24px 56px;
+      }
+    }
+
+    /* ==========================================================================
+       3. HEADER & LOCKED ASTROLABE-SHIELD CREST
+       ========================================================================== */
+    .site-header {
+      display: flex;
+      align-items: center;
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .brand-lockup {
+        gap: 18px;
+      }
+    }
+
+    .crest-logo {
+      width: 56px;
+      height: 56px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    @media (min-width: 640px) {
+      .crest-logo {
+        width: 64px;
+        height: 64px;
+      }
+    }
+
+    .brand-stack {
+      height: 56px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 3px 0;
+    }
+
+    @media (min-width: 640px) {
+      .brand-stack {
+        height: 64px;
+        padding: 4px 0;
+      }
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1.5rem;
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+    }
+
+    @media (min-width: 640px) {
+      .brand-title {
+        font-size: 1.85rem;
+      }
+    }
+
+    .brand-meta {
+      font-family: var(--font-mono);
+      font-weight: 400;
+      font-size: 11.5px;
+      line-height: 1;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    @media (min-width: 640px) {
+      .brand-meta {
+        font-size: 12px;
+      }
+    }
+
+    /* Orbital Horizon SVG Curve Divider */
+    .orbital-horizon {
+      margin: 34px 0 36px;
+      width: 100%;
+    }
+
+    @media (min-width: 640px) {
+      .orbital-horizon {
+        margin: 42px 0 44px;
+      }
+    }
+
+    .orbital-horizon svg {
+      display: block;
+      width: 100%;
+      height: 32px;
+      overflow: visible;
+    }
+
+    /* ==========================================================================
+       4. EDITORIAL STORY ("THE STUDIO")
+       ========================================================================== */
+    .studio-story {
+      margin-bottom: 44px;
+    }
+
+    @media (min-width: 640px) {
+      .studio-story {
+        margin-bottom: 52px;
+      }
+    }
+
+    .section-kicker {
+      display: block;
+      font-family: var(--font-mono);
+      font-weight: 500;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .studio-copy {
+      font-size: 16px;
+      line-height: 1.78;
+      color: var(--text-primary);
+    }
+
+    @media (min-width: 640px) {
+      .studio-copy {
+        font-size: 17px;
+      }
+    }
+
+    /* ==========================================================================
+       5. FLAGSHIP RELEASE SPOTLIGHT
+       ========================================================================== */
+    .flagship-section {
+      padding: 40px 0;
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    @media (min-width: 640px) {
+      .flagship-section {
+        padding: 48px 0;
+        grid-template-columns: 1.1fr 1fr;
+        gap: 32px;
+      }
+    }
+
+    .screenshot-link {
+      display: block;
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--hairline);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .screenshot-link:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-amber-border);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
+    }
+
+    .screenshot-link img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .screenshot-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 50% 34%, rgba(212, 154, 66, 0.18) 0%, transparent 62%),
+        radial-gradient(circle at 82% 76%, rgba(100, 166, 189, 0.12) 0%, transparent 56%),
+        linear-gradient(175deg, #1A1E28 0%, #111319 100%);
+    }
+
+    .screenshot-fallback svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .flagship-tag {
+      display: block;
+      font-family: var(--font-mono);
+      font-weight: 500;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+      margin-bottom: 8px;
+    }
+
+    .flagship-title {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1.32rem;
+      line-height: 1.28;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+    }
+
+    @media (min-width: 640px) {
+      .flagship-title {
+        font-size: 1.42rem;
+      }
+    }
+
+    .flagship-desc {
+      margin-top: 10px;
+      font-size: 14.5px;
+      line-height: 1.68;
+      color: var(--text-secondary);
+    }
+
+    .flagship-cta {
+      margin-top: 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      background-color: var(--accent-amber);
+      color: var(--text-ink);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: -0.01em;
+      box-shadow: 0 6px 18px rgba(212, 154, 66, 0.22);
+      transition: background-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .flagship-cta:hover {
+      background-color: var(--accent-amber-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(212, 154, 66, 0.32);
+    }
+
+    /* ==========================================================================
+       6. PROMINENT SUPPORT / TIP JAR SECTION
+       ========================================================================== */
+    .support-card {
+      position: relative;
+      margin-top: 44px;
+      padding: 28px 22px 26px;
+      border-radius: 14px;
+      border: 1px solid var(--accent-amber-border);
+      background:
+        radial-gradient(ellipse 85% 70% at 50% 0%, rgba(212, 154, 66, 0.13) 0%, transparent 72%),
+        var(--bg-surface);
+      overflow: hidden;
+    }
+
+    @media (min-width: 640px) {
+      .support-card {
+        margin-top: 52px;
+        padding: 34px 32px 30px;
+      }
+    }
+
+    /* 2px Top Lantern-Amber Highlight Bar */
+    .support-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(212, 154, 66, 0.25), var(--accent-amber), rgba(212, 154, 66, 0.25));
+    }
+
+    .support-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.38rem;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+    }
+
+    .support-copy {
+      margin-top: 10px;
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--text-secondary);
+    }
+
+    .tip-grid {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 560px) {
+      .tip-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .tip-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      text-align: center;
+      transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .tip-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .tip-btn-solid {
+      background-color: var(--accent-amber);
+      border: 1px solid var(--accent-amber);
+      color: var(--text-ink);
+      box-shadow: 0 6px 18px rgba(212, 154, 66, 0.24);
+    }
+
+    .tip-btn-solid:hover {
+      background-color: var(--accent-amber-hover);
+      border-color: var(--accent-amber-hover);
+      box-shadow: 0 10px 24px rgba(212, 154, 66, 0.34);
+    }
+
+    .tip-btn-outline {
+      background-color: var(--accent-amber-tint);
+      border: 1px solid var(--accent-amber-border);
+      color: var(--text-primary);
+    }
+
+    .tip-btn-outline:hover {
+      background-color: rgba(212, 154, 66, 0.2);
+      border-color: var(--accent-amber);
+    }
+
+    .support-note {
+      margin-top: 16px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       7. MINIMAL FOOTER & PRIVACY DIALOG MODAL
+       ========================================================================== */
+    .site-footer {
+      margin-top: 48px;
+      padding-top: 22px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 18px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .footer-links {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-link {
+      color: var(--text-secondary);
+      transition: color 0.15s ease;
+    }
+
+    .footer-link:hover {
+      color: var(--accent-amber);
+    }
+
+    .privacy-trigger {
+      appearance: none;
+      background: none;
+      border: none;
+      padding: 4px 2px;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: color 0.15s ease;
+    }
+
+    .privacy-trigger:hover {
+      color: var(--accent-amber);
+    }
+
+    /* Native HTML <dialog> Privacy Modal */
+    dialog.privacy-dialog {
+      margin: auto;
+      width: calc(100% - 32px);
+      max-width: 480px;
+      border: 1px solid var(--accent-amber-border);
+      border-radius: 14px;
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      padding: 26px 24px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+    }
+
+    dialog.privacy-dialog::backdrop {
+      background-color: rgba(10, 12, 16, 0.78);
+      backdrop-filter: blur(4px);
+    }
+
+    .dialog-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .dialog-title {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+
+    .dialog-close {
+      appearance: none;
+      background-color: transparent;
+      border: 1px solid var(--hairline);
+      border-radius: 8px;
+      color: var(--text-secondary);
+      font-family: var(--font-display);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      cursor: pointer;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .dialog-close:hover {
+      color: var(--text-primary);
+      border-color: var(--accent-amber-border);
+    }
+
+    .dialog-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 14px;
+      line-height: 1.62;
+      color: var(--text-secondary);
+    }
+
+    .dialog-list li {
+      position: relative;
+      padding-left: 16px;
+    }
+
+    .dialog-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 5px;
+      height: 5px;
+      border-radius: 999px;
+      background-color: var(--accent-amber);
+    }
+
+    /* Non-blocking placeholder notice if tip buttons are clicked before URLs are added */
+    .tip-notice {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      max-width: calc(100vw - 32px);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--accent-amber-border);
+      color: var(--text-primary);
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+      display: none;
+    }
+
+    .tip-notice.is-visible {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="shell">
+
+    <!-- ======================================================================
+         1. HEADER & LOCKED ASTROLABE-SHIELD CREST
+         ====================================================================== -->
+    <header class="site-header">
+      <div class="brand-lockup">
+        <svg class="crest-logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Space Bunker Media Astrolabe-Shield Crest">
+          <!-- Fortified Bunker-Shield Outline -->
+          <path d="M16 13.5H48V30.5C48 42.3 39.8 49.6 32 53C24.2 49.6 16 42.3 16 30.5V13.5Z" stroke="#F2EDE2" stroke-width="2.1" stroke-linejoin="round" />
+          <path d="M20.5 18H43.5V30.2C43.5 39.2 37.5 44.8 32 47.6C26.5 44.8 20.5 39.2 20.5 30.2V18Z" stroke="#F2EDE2" stroke-width="1.15" stroke-opacity="0.32" />
+          <!-- Concentric Astrolabe Ring -->
+          <circle cx="32" cy="30.5" r="9.5" stroke="#F2EDE2" stroke-width="1.75" />
+          <!-- 4-Point Compass Star -->
+          <path d="M32 17.5L34.4 28.1L45 30.5L34.4 32.9L32 43.5L29.6 32.9L19 30.5L29.6 28.1L32 17.5Z" stroke="#F2EDE2" stroke-width="1.45" stroke-linejoin="round" />
+          <!-- Tilted Diagonal Orbital Ring & Node -->
+          <ellipse cx="32" cy="30.5" rx="16.5" ry="5.4" transform="rotate(-26 32 30.5)" stroke="#D49A42" stroke-width="1.75" />
+          <circle cx="46.8" cy="23.3" r="2.4" fill="#D49A42" />
+          <!-- Central Aperture Dot -->
+          <circle cx="32" cy="30.5" r="2.2" fill="#F2EDE2" />
+        </svg>
+
+        <div class="brand-stack">
+          <h1 class="brand-title">Space Bunker Media</h1>
+          <span class="brand-meta">EST. 1996 &middot; UK</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Subtle Orbital Horizon SVG Curve -->
+    <div class="orbital-horizon" aria-hidden="true">
+      <svg viewBox="0 0 672 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="horizonStroke" x1="0" y1="16" x2="672" y2="16" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#F2EDE2" stop-opacity="0.02" />
+            <stop offset="28%" stop-color="#F2EDE2" stop-opacity="0.16" />
+            <stop offset="50%" stop-color="#D49A42" stop-opacity="0.65" />
+            <stop offset="72%" stop-color="#F2EDE2" stop-opacity="0.16" />
+            <stop offset="100%" stop-color="#F2EDE2" stop-opacity="0.02" />
+          </linearGradient>
+          <radialGradient id="apexGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(336 10) scale(22)">
+            <stop offset="0%" stop-color="#D49A42" stop-opacity="0.45" />
+            <stop offset="100%" stop-color="#D49A42" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <path d="M0 28 Q 336 -8 672 28" stroke="url(#horizonStroke)" stroke-width="1.35" fill="none" />
+        <circle cx="336" cy="10" r="18" fill="url(#apexGlow)" />
+        <circle cx="336" cy="10" r="2.6" fill="#D49A42" />
+      </svg>
+    </div>
+
+    <main>
+      <!-- ====================================================================
+           2. EDITORIAL STORY ("THE STUDIO")
+           ==================================================================== -->
+      <section class="studio-story" aria-labelledby="studio-heading">
+        <span id="studio-heading" class="section-kicker">The Studio</span>
+        <p class="studio-copy">
+          Nearly thirty years of making things for the joy of it. Space Bunker Media is a small independent creative studio building games, interactive worlds, comics, and stories—from 17th-century witch-hunter folklore to deep-space frontier tales. No bloat, no algorithms, and gameplay always comes first.
+        </p>
+      </section>
+
+      <!-- ====================================================================
+           3. FLAGSHIP RELEASE SPOTLIGHT
+           ==================================================================== -->
+      <section class="flagship-section" aria-labelledby="flagship-heading">
+        <a href="https://armyofzombies.com" target="_blank" rel="noopener" class="screenshot-link" aria-label="Play Father Johnathan and the Army of Zombies at armyofzombies.com">
+          <!-- Place armyofzombies-screenshot.png in your root repository folder to display automatically -->
+          <img
+            src="armyofzombies-screenshot.png"
+            alt="Father Johnathan and the Army of Zombies gameplay screenshot"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div class="screenshot-fallback" style="display:none;">
+            <svg viewBox="0 0 480 270" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Father Johnathan — Playable in Browser">
+              <circle cx="240" cy="116" r="74" stroke="#D49A42" stroke-opacity="0.3" stroke-width="1.2" />
+              <ellipse cx="240" cy="116" rx="136" ry="34" transform="rotate(-14 240 116)" stroke="#64A6BD" stroke-opacity="0.38" stroke-width="1.15" />
+              <path d="M196 184L214 96L240 72L266 96L284 184H196Z" fill="#13161E" stroke="#D49A42" stroke-opacity="0.55" stroke-width="1.4" />
+              <path d="M240 50V72M232 58H248" stroke="#F2EDE2" stroke-width="1.75" stroke-linecap="round" />
+              <circle cx="240" cy="122" r="10" fill="#D49A42" fill-opacity="0.22" stroke="#D49A42" stroke-width="1.5" />
+              <circle cx="240" cy="122" r="3" fill="#F2EDE2" />
+              <path d="M36 184H444" stroke="#F2EDE2" stroke-opacity="0.16" stroke-width="1.25" />
+              <text x="240" y="226" text-anchor="middle" fill="#ABA599" font-family="'JetBrains Mono', monospace" font-size="11" letter-spacing="1.6">FATHER JOHNATHAN &middot; PLAYABLE IN BROWSER</text>
+            </svg>
+          </div>
+        </a>
+
+        <div>
+          <span class="flagship-tag">Flagship Release &middot; Free to Play</span>
+          <h2 id="flagship-heading" class="flagship-title">Father Johnathan and the Army of Zombies</h2>
+          <p class="flagship-desc">
+            Step into a 17th-century dark-folklore survival adventure and hold the parish line against relentless waves of the risen dead. Play instantly in your browser with zero downloads or sign-ups.
+          </p>
+          <a href="https://armyofzombies.com" target="_blank" rel="noopener" class="flagship-cta">
+            Play at armyofzombies.com &#8599;
+          </a>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           4. PROMINENT SUPPORT / TIP JAR SECTION
+           ==================================================================== -->
+      <section class="support-card" aria-labelledby="support-heading">
+        <h2 id="support-heading" class="support-title">Fuel the Bunker</h2>
+        <p class="support-copy">
+          Every game and story we release is completely free—no paywalls, no ads, and no accounts required. If you enjoyed your time in the dark, a small tip directly funds artwork, servers, and the next world.
+        </p>
+
+        <!-- ==================================================================
+             REVOLUT PRO PAYMENT LINKS
+             Replace the href="#tip-..." values below with your generated
+             https://pay.revolut.com/... payment link URLs.
+             ================================================================== -->
+        <div class="tip-grid">
+          <a id="tip-3" href="#tip-3" target="_blank" rel="noopener" class="tip-btn tip-btn-solid" data-tip="Tip £3 · Coffee">
+            Tip &pound;3 &middot; Coffee
+          </a>
+          <a id="tip-5" href="#tip-5" target="_blank" rel="noopener" class="tip-btn tip-btn-solid" data-tip="Tip £5 · Ammo &amp; Ink">
+            Tip &pound;5 &middot; Ammo &amp; Ink
+          </a>
+          <a id="tip-custom" href="#tip-custom" target="_blank" rel="noopener" class="tip-btn tip-btn-outline" data-tip="Pay What You Want">
+            Pay What You Want &#8599;
+          </a>
+        </div>
+
+        <p class="support-note">
+          Processed securely via Revolut &middot; Cards, Apple Pay &amp; Google Pay supported.
+        </p>
+      </section>
+    </main>
+
+    <!-- ======================================================================
+         5. MINIMAL FOOTER + LIGHTWEIGHT PRIVACY MODAL
+         ====================================================================== -->
+    <footer class="site-footer">
+      <span>&copy; 2026 Space Bunker Media</span>
+      <div class="footer-links">
+        <a href="mailto:contact@spacebunkermedia.com" class="footer-link">contact@spacebunkermedia.com</a>
+        <span aria-hidden="true">&middot;</span>
+        <button type="button" id="open-privacy" class="privacy-trigger">Privacy</button>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Native HTML <dialog> Privacy Modal -->
+  <dialog id="privacy-modal" class="privacy-dialog" aria-labelledby="privacy-modal-title">
+    <div class="dialog-header">
+      <h2 id="privacy-modal-title" class="dialog-title">Privacy &amp; Data Notice</h2>
+      <button type="button" id="close-privacy" class="dialog-close">Close</button>
+    </div>
+    <ul class="dialog-list">
+      <li><strong>No tracking cookies or analytics:</strong> spacebunkermedia.com sets no advertising cookies, runs no third-party behavioral trackers, and uses no invasive profiling scripts.</li>
+      <li><strong>No personal data collected on this site:</strong> You can browse and play without creating an account or submitting personal forms; standard security routing is handled at the network edge by Cloudflare.</li>
+      <li><strong>External tips &amp; direct email:</strong> Optional tips are processed externally on Revolut’s secure checkout under Revolut’s privacy policy, and your email address is only used if you choose to message contact@spacebunkermedia.com so we can reply.</li>
+    </ul>
+  </dialog>
+
+  <div id="tip-notice" class="tip-notice" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      var privacyModal = document.getElementById('privacy-modal');
+      var openPrivacyBtn = document.getElementById('open-privacy');
+      var closePrivacyBtn = document.getElementById('close-privacy');
+      var tipNotice = document.getElementById('tip-notice');
+      var noticeTimer = null;
+
+      if (openPrivacyBtn && privacyModal) {
+        openPrivacyBtn.addEventListener('click', function () {
+          if (typeof privacyModal.showModal === 'function') {
+            privacyModal.showModal();
+          } else {
+            privacyModal.setAttribute('open', '');
+          }
+        });
+      }
+
+      if (closePrivacyBtn && privacyModal) {
+        closePrivacyBtn.addEventListener('click', function () {
+          if (typeof privacyModal.close === 'function') {
+            privacyModal.close();
+          } else {
+            privacyModal.removeAttribute('open');
+          }
+        });
+      }
+
+      if (privacyModal) {
+        privacyModal.addEventListener('click', function (event) {
+          if (event.target === privacyModal && typeof privacyModal.close === 'function') {
+            privacyModal.close();
+          }
+        });
+      }
+
+      document.querySelectorAll('.tip-btn').forEach(function (btn) {
+        btn.addEventListener('click', function (event) {
+          var href = btn.getAttribute('href') || '';
+          if (href.indexOf('#tip-') === 0) {
+            event.preventDefault();
+            tipNotice.textContent = (btn.getAttribute('data-tip') || 'Support link') + ' — ready for your https://pay.revolut.com/... URL.';
+            tipNotice.classList.add('is-visible');
+            clearTimeout(noticeTimer);
+            noticeTimer = setTimeout(function () {
+              tipNotice.classList.remove('is-visible');
+            }, 3400);
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
