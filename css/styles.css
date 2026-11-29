@@ -75,7 +75,7 @@ a {
 .brand-lockup {
   display: inline-flex;
   align-items: center;
-  gap: 16px;
+  gap: 14px;
 }
 
 @media (min-width: 640px) {
@@ -85,31 +85,29 @@ a {
 }
 
 .crest-logo {
-  width: 56px;
-  height: 56px;
+  width: 82px;
+  height: 68px;
   flex-shrink: 0;
   display: block;
 }
 
 @media (min-width: 640px) {
   .crest-logo {
-    width: 64px;
-    height: 64px;
+    width: 102px;
+    height: 84px;
   }
 }
 
 .brand-stack {
-  height: 56px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  padding: 3px 0;
+  justify-content: center;
+  gap: 8px;
 }
 
 @media (min-width: 640px) {
   .brand-stack {
-    height: 64px;
-    padding: 4px 0;
+    gap: 10px;
   }
 }
 
