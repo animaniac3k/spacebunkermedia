@@ -35,205 +35,14 @@
          ====================================================================== -->
     <header class="site-header">
       <div class="brand-lockup">
-        <svg class="crest-logo" xmlns="http://www.w3.org/2000/svg" viewBox="240 52 320 264" width="320" height="264" role="img" aria-labelledby="sbm-logo-title sbm-logo-desc">
-          <title id="sbm-logo-title">Space Bunker Media</title>
-          <desc id="sbm-logo-desc">Fortified antique-gold shield crest with 12 centered rivets housing a floating 48-tick astrolabe and faceted eight-point compass rose encircled by a tapered calligraphic orbital ring.</desc>
-          <defs>
-            <!-- Major-axis clip paths for seamless back/front orbit split -->
-            <clipPath id="orbit-back-clip">
-              <rect x="-170" y="-60" width="340" height="60.5" />
-            </clipPath>
-            <clipPath id="orbit-front-clip">
-              <rect x="-170" y="-0.5" width="340" height="60.5" />
-            </clipPath>
-
-            <!-- Mask 1: Clean separation gap where front orbit crosses over shield & compass -->
-            <mask id="front-orbit-cutout-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="800" height="500">
-              <rect x="0" y="0" width="800" height="500" fill="white" />
-              <g transform="translate(404, 186) rotate(-33)" clip-path="url(#orbit-front-clip)">
-                <path d="M -148,0 A 148,37 0 1,0 148,0 A 148,37 0 1,0 -148,0 Z M -141,-3.5 A 138,27 0 1,1 135,-3.5 A 138,27 0 1,1 -141,-3.5 Z" fill="black" fill-rule="evenodd" stroke="black" stroke-width="7" stroke-linejoin="round" />
-              </g>
-            </mask>
-
-            <!-- Mask 2: Cleanly hides back orbit behind the shield with crisp edge clearance -->
-            <mask id="back-orbit-cutout-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="800" height="500">
-              <rect x="0" y="0" width="800" height="500" fill="white" />
-              <path d="M 400,68 L 492,96 L 492,184 C 492,235 444,274 400,294 C 356,274 308,235 308,184 L 308,96 Z" fill="black" stroke="black" stroke-width="5" stroke-linejoin="round" />
-            </mask>
-          </defs>
-
-          <!-- Orbital Ring: Back Half (Masked behind shield, zero outer edge border) -->
-          <g id="orbit-back" mask="url(#back-orbit-cutout-mask)">
-            <g transform="translate(404, 186) rotate(-33)" clip-path="url(#orbit-back-clip)">
-              <path d="M -148,0 A 148,37 0 1,0 148,0 A 148,37 0 1,0 -148,0 Z M -141,-3.5 A 138,27 0 1,1 135,-3.5 A 138,27 0 1,1 -141,-3.5 Z" fill="#C59B4E" fill-rule="evenodd" stroke="none" />
-            </g>
-          </g>
-
-          <!-- Fortified Shield & Floating Astrolabe Group (Masked where front orbit crosses) -->
-          <g id="shield-and-compass" mask="url(#front-orbit-cutout-mask)">
-
-            <!-- Fortified Shield (184x226, 0.814 aspect ratio, centered at x=400) -->
-            <g id="shield">
-              <!-- Outer Gold Silhouette -->
-              <path d="M 400,68 L 492,96 L 492,184 C 492,235 444,274 400,294 C 356,274 308,235 308,184 L 308,96 Z" fill="#C59B4E" />
-              <!-- Dark Bevel Channel -->
-              <path d="M 400,72 L 489,99 L 489,184 C 489,232.5 442,271 400,290.5 C 358,271 311,232.5 311,184 L 311,99 Z" fill="#121418" />
-              <!-- Inner Gold Armor Band (12px uniform width) -->
-              <path d="M 400,75 L 487,101 L 487,184 C 487,230 440,268 400,287 C 360,268 313,230 313,184 L 313,101 Z" fill="#C59B4E" />
-              <!-- Deep Obsidian Interior -->
-              <path d="M 400,87 L 475,109.5 L 475,184 C 475,223 435,256 400,275 C 365,256 325,223 325,184 L 325,109.5 Z" fill="#121418" />
-              <!-- Inner Vellum Trim Line -->
-              <path d="M 400,92.5 L 470,113.5 L 470,184 C 470,220 432,251 400,269.5 C 368,251 330,220 330,184 L 330,113.5 Z" stroke="#F2EDE2" stroke-width="2.2" fill="none" />
-
-              <!-- 12 Symmetrical Rivets (r=2.8, fill=#121418) Centered on the Armor Band Midline -->
-              <g id="shield-rivets" fill="#121418">
-                <circle cx="400" cy="81" r="2.8" />
-                <circle cx="357" cy="94" r="2.8" />
-                <circle cx="443" cy="94" r="2.8" />
-                <circle cx="319" cy="105" r="2.8" />
-                <circle cx="481" cy="105" r="2.8" />
-                <circle cx="319" cy="148" r="2.8" />
-                <circle cx="481" cy="148" r="2.8" />
-                <circle cx="319" cy="192" r="2.8" />
-                <circle cx="481" cy="192" r="2.8" />
-                <circle cx="352" cy="248" r="2.8" />
-                <circle cx="448" cy="248" r="2.8" />
-                <circle cx="400" cy="281" r="2.8" />
-              </g>
-            </g>
-
-            <!-- Floating Astrolabe & 8-Point Compass Rose (Centered at 400, 184) -->
-            <g id="astrolabe" transform="translate(400, 184)">
-              <!-- Outer Dark Obsidian Halo Circle (r=64) for clean separation from shield trim -->
-              <circle cx="0" cy="0" r="64" fill="#121418" />
-
-              <!-- Small Gold Crown Arch Behind Extended North Blade -->
-              <path d="M -12,-59 Q 0,-78 12,-59 Z" fill="#C59B4E" stroke="#121418" stroke-width="2" stroke-linejoin="round" />
-
-              <!-- 48-Tick Astrolabe Graduation Ring (r=61 outer, r=54 inner) -->
-              <circle cx="0" cy="0" r="61" fill="#121418" stroke="#C59B4E" stroke-width="4" />
-              <circle cx="0" cy="0" r="54" fill="none" stroke="#C59B4E" stroke-width="1.5" />
-
-              <!-- 48 Crisp Radial Ticks (Every 7.5 Degrees) -->
-              <g stroke="#C59B4E">
-                <line x1="0" y1="-59.5" x2="0" y2="-54" stroke-width="1.6" transform="rotate(0)" />
-                <line x1="0" y1="-59.5" x2="0" y2="-54" stroke-width="1.15" transform="rotate(7.5)" />
-                <line x1="0" y1="-59.5" x2="0" y2="-54" stroke-width="1.15" transform="rotate(15)" />
-                <line x1="0" y1="-59.5" x2="0" y2="-54" stroke-width="1.15" transform="rotate(22.5)" />
-                <line x1="0" y1="-59.5" x2="0" y2="-54" stroke-width="1.15" transform="rotate(30)" />
-                <line x1="0" y1="-59.5" x2="0" y2="-54" stroke-width="1.15" transform="rotate(37.5)" />
-                <line x1="0" y1="-59.5" x2="0" y2="-54" stroke-width="1.6" transform="rotate(45)" />
-                <line x1="0" y1="-59.5" x2="0" y2="-54" stroke-width="1.15" transform="rotate(52.5)" />
-                <line x1="0" y1="-59.5" x2="0" y2="-54" stroke-width="1.15" transform="rotate(60)" />
-                <line x1="0" y1="-59.5" x2="0" y2="-54" stroke-width="1.15" transform="rotate(67.5)" />
-                <line x1="0" y1="-59.5" x2="0" y2="-54" stroke-width="1.15" transform="rotate(75)" />
-                <line x1="0" y1="-59.5" x2="0" y2="-54" stroke-width="1.15" transform="rotate(82.5)" />
-                <line x1="0" y1="-59.5" x2="0" y2="-54" stroke-width="1.6" transform="rotate(90)" />
-                <line x1="0" y1="-59.5" x2="0" y2="-54" stroke-width="1.15" transform="rotate(97.5)" />
-                <line x1="0" y1="-59.5" x2="0" y2="-54" stroke-width="1.15" transform="rotate(105)" />
-                <line x1="0" y1="-59.5" x2="0" y2="-54" stroke-width="1.15" transform="rotate(112.5)" />
-                <line x1="0" y1="-59.5" x2="0" y2="-54" stroke-width="1.15" transform="rotate(120)" />
-                <line x1="0" y1="-59.5" x2="0" y2="-54" stroke-width="1.15" transform="rotate(127.5)" />
-                <line x1="0" y1="-59.5" x2="0" y2="-54" stroke-width="1.6" transform="rotate(135)" />
-                <line x1="0" y1="-59.5" x2="0" y2="-54" stroke-width="1.15" transform="rotate(142.5)" />
-                <line x1="0" y1="-59.5" x2="0" y2="-54" stroke-width="1.15" transform="rotate(150)" />
-                <line x1="0" y1="-59.5" x2="0" y2="-54" stroke-width="1.15" transform="rotate(157.5)" />
-                <line x1="0" y1="-59.5" x2="0" y2="-54" stroke-width="1.15" transform="rotate(165)" />
-                <line x1="0" y1="-59.5" x2="0" y2="-54" stroke-width="1.15" transform="rotate(172.5)" />
-                <line x1="0" y1="-59.5" x2="0" y2="-54" stroke-width="1.6" transform="rotate(180)" />
-                <line x1="0" y1="-59.5" x2="0" y2="-54" stroke-width="1.15" transform="rotate(187.5)" />
-                <line x1="0" y1="-59.5" x2="0" y2="-54" stroke-width="1.15" transform="rotate(195)" />
-                <line x1="0" y1="-59.5" x2="0" y2="-54" stroke-width="1.15" transform="rotate(202.5)" />
-                <line x1="0" y1="-59.5" x2="0" y2="-54" stroke-width="1.15" transform="rotate(210)" />
-                <line x1="0" y1="-59.5" x2="0" y2="-54" stroke-width="1.15" transform="rotate(217.5)" />
-                <line x1="0" y1="-59.5" x2="0" y2="-54" stroke-width="1.6" transform="rotate(225)" />
-                <line x1="0" y1="-59.5" x2="0" y2="-54" stroke-width="1.15" transform="rotate(232.5)" />
-                <line x1="0" y1="-59.5" x2="0" y2="-54" stroke-width="1.15" transform="rotate(240)" />
-                <line x1="0" y1="-59.5" x2="0" y2="-54" stroke-width="1.15" transform="rotate(247.5)" />
-                <line x1="0" y1="-59.5" x2="0" y2="-54" stroke-width="1.15" transform="rotate(255)" />
-                <line x1="0" y1="-59.5" x2="0" y2="-54" stroke-width="1.15" transform="rotate(262.5)" />
-                <line x1="0" y1="-59.5" x2="0" y2="-54" stroke-width="1.6" transform="rotate(270)" />
-                <line x1="0" y1="-59.5" x2="0" y2="-54" stroke-width="1.15" transform="rotate(277.5)" />
-                <line x1="0" y1="-59.5" x2="0" y2="-54" stroke-width="1.15" transform="rotate(285)" />
-                <line x1="0" y1="-59.5" x2="0" y2="-54" stroke-width="1.15" transform="rotate(292.5)" />
-                <line x1="0" y1="-59.5" x2="0" y2="-54" stroke-width="1.15" transform="rotate(300)" />
-                <line x1="0" y1="-59.5" x2="0" y2="-54" stroke-width="1.15" transform="rotate(307.5)" />
-                <line x1="0" y1="-59.5" x2="0" y2="-54" stroke-width="1.6" transform="rotate(315)" />
-                <line x1="0" y1="-59.5" x2="0" y2="-54" stroke-width="1.15" transform="rotate(322.5)" />
-                <line x1="0" y1="-59.5" x2="0" y2="-54" stroke-width="1.15" transform="rotate(330)" />
-                <line x1="0" y1="-59.5" x2="0" y2="-54" stroke-width="1.15" transform="rotate(337.5)" />
-                <line x1="0" y1="-59.5" x2="0" y2="-54" stroke-width="1.15" transform="rotate(345)" />
-                <line x1="0" y1="-59.5" x2="0" y2="-54" stroke-width="1.15" transform="rotate(352.5)" />
-              </g>
-
-              <!-- Inner Vellum Celestial Ring (r=45) -->
-              <circle cx="0" cy="0" r="45" stroke="#F2EDE2" stroke-width="5" fill="none" />
-              <circle cx="0" cy="0" r="47.8" stroke="#121418" stroke-width="1.2" fill="none" />
-              <circle cx="0" cy="0" r="42.2" stroke="#121418" stroke-width="1.2" fill="none" />
-
-              <!-- 4 Faceted Intercardinal Points -->
-              <g stroke-linejoin="round">
-                <!-- NE -->
-                <polygon points="0,0 10.5,-3.5 35,-35" fill="#F2EDE2" />
-                <polygon points="0,0 3.5,-10.5 35,-35" fill="#C59B4E" />
-                <polygon points="0,0 10.5,-3.5 35,-35 3.5,-10.5" fill="none" stroke="#121418" stroke-width="1.5" />
-                <line x1="0" y1="0" x2="35" y2="-35" stroke="#121418" stroke-width="1.1" />
-                <!-- SE -->
-                <polygon points="0,0 3.5,10.5 35,35" fill="#F2EDE2" />
-                <polygon points="0,0 10.5,3.5 35,35" fill="#C59B4E" />
-                <polygon points="0,0 3.5,10.5 35,35 10.5,3.5" fill="none" stroke="#121418" stroke-width="1.5" />
-                <line x1="0" y1="0" x2="35" y2="35" stroke="#121418" stroke-width="1.1" />
-                <!-- SW -->
-                <polygon points="0,0 -10.5,3.5 -35,35" fill="#F2EDE2" />
-                <polygon points="0,0 -3.5,10.5 -35,35" fill="#C59B4E" />
-                <polygon points="0,0 -10.5,3.5 -35,35 -3.5,10.5" fill="none" stroke="#121418" stroke-width="1.5" />
-                <line x1="0" y1="0" x2="-35" y2="35" stroke="#121418" stroke-width="1.1" />
-                <!-- NW -->
-                <polygon points="0,0 -3.5,-10.5 -35,-35" fill="#F2EDE2" />
-                <polygon points="0,0 -10.5,-3.5 -35,-35" fill="#C59B4E" />
-                <polygon points="0,0 -3.5,-10.5 -35,-35 -10.5,-3.5" fill="none" stroke="#121418" stroke-width="1.5" />
-                <line x1="0" y1="0" x2="-35" y2="-35" stroke="#121418" stroke-width="1.1" />
-              </g>
-
-              <!-- 4 Faceted Cardinal Points -->
-              <g stroke-linejoin="round">
-                <!-- North (Extended) -->
-                <polygon points="0,0 -11,-11 0,-73" fill="#F2EDE2" />
-                <polygon points="0,0 11,-11 0,-73" fill="#C59B4E" />
-                <polygon points="0,0 -11,-11 0,-73 11,-11" fill="none" stroke="#121418" stroke-width="1.7" />
-                <line x1="0" y1="0" x2="0" y2="-73" stroke="#121418" stroke-width="1.2" />
-                <!-- East -->
-                <polygon points="0,0 11,-11 59,0" fill="#F2EDE2" />
-                <polygon points="0,0 11,11 59,0" fill="#C59B4E" />
-                <polygon points="0,0 11,-11 59,0 11,11" fill="none" stroke="#121418" stroke-width="1.7" />
-                <line x1="0" y1="0" x2="59" y2="0" stroke="#121418" stroke-width="1.2" />
-                <!-- South -->
-                <polygon points="0,0 11,11 0,59" fill="#F2EDE2" />
-                <polygon points="0,0 -11,11 0,59" fill="#C59B4E" />
-                <polygon points="0,0 11,11 0,59 -11,11" fill="none" stroke="#121418" stroke-width="1.7" />
-                <line x1="0" y1="0" x2="0" y2="59" stroke="#121418" stroke-width="1.2" />
-                <!-- West -->
-                <polygon points="0,0 -11,11 -59,0" fill="#F2EDE2" />
-                <polygon points="0,0 -11,-11 -59,0" fill="#C59B4E" />
-                <polygon points="0,0 -11,11 -59,0 -11,-11" fill="none" stroke="#121418" stroke-width="1.7" />
-                <line x1="0" y1="0" x2="-59" y2="0" stroke="#121418" stroke-width="1.2" />
-              </g>
-
-              <!-- Center Hub (Dark Ring, Vellum Ring, Dark Bronze Core #6E542B) -->
-              <circle cx="0" cy="0" r="13.5" fill="#121418" />
-              <circle cx="0" cy="0" r="11" fill="#F2EDE2" />
-              <circle cx="0" cy="0" r="8.8" fill="#121418" />
-              <circle cx="0" cy="0" r="7.8" fill="#6E542B" />
-            </g>
-          </g>
-
-          <!-- Orbital Ring: Front Half (Pure #C59B4E Fill, Zero Edge Border Artifacts) -->
-          <g id="orbit-front">
-            <g transform="translate(404, 186) rotate(-33)" clip-path="url(#orbit-front-clip)">
-              <path d="M -148,0 A 148,37 0 1,0 148,0 A 148,37 0 1,0 -148,0 Z M -141,-3.5 A 138,27 0 1,1 135,-3.5 A 138,27 0 1,1 -141,-3.5 Z" fill="#C59B4E" fill-rule="evenodd" stroke="none" />
-            </g>
-          </g>
-        </svg>
+        <img
+          src="images/space-bunker-media-logo-256x256.png"
+          alt="Space Bunker Media crest logo"
+          width="256"
+          height="256"
+          class="crest-logo"
+          decoding="async"
+        />
 
         <div class="brand-stack">
           <h1 class="brand-title">Space Bunker Media</h1>
@@ -352,7 +161,7 @@
         <span aria-hidden="true">&middot;</span>
         <button type="button" id="open-privacy" class="privacy-trigger">Privacy</button>
         <span aria-hidden="true">&middot;</span>
-        <span class="site-version" aria-label="Site version">v1.0</span>
+        <span class="site-version" aria-label="Site version">v1.1</span>
       </div>
     </footer>
 
